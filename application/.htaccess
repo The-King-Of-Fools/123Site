@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php?/$1 [L]
+    
+    # Разрешить доступ к изображениям
+    <FilesMatch "\.(jpg|jpeg|png|gif)$">
+        Require all granted
+    </FilesMatch>
+</IfModule>
